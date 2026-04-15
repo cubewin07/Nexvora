@@ -149,3 +149,38 @@ button {
     transform: translateX(-50%);
   }
 }
+
+.meme-empty-grid {
+  background:
+    radial-gradient(circle at 16% 24%, rgba(0, 255, 136, 0.08), transparent 44%),
+    radial-gradient(circle at 84% 14%, rgba(0, 212, 255, 0.08), transparent 48%),
+    linear-gradient(180deg, rgba(8, 8, 16, 0.92) 0%, rgba(8, 8, 16, 1) 100%);
+}
+
+.meme-empty-particles::before,
+.meme-empty-particles::after {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  background-image:
+    radial-gradient(circle, rgba(0, 255, 136, 0.2) 1px, transparent 1px),
+    radial-gradient(circle, rgba(0, 212, 255, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px, 52px 52px;
+  animation: meme-particle-float 22s linear infinite;
+}
+
+.meme-empty-particles::after {
+  opacity: 0.65;
+  animation-duration: 30s;
+  animation-direction: reverse;
+}
+
+@keyframes meme-particle-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(36px, -24px, 0);
+  }
+}
